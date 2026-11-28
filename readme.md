@@ -1,0 +1,3 @@
+截图与monitor的记录都在log文件夹内
+请在lunch_pri文件夹内运行程序
+monitor的退出采用了15秒计时器
