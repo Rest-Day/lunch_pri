@@ -36,11 +36,7 @@ __pycache__/
 .mypy_cache/
 
 # ───────── 编辑器 / VS Code Remote-WSL ─────────
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/launch.json
-!.vscode/tasks.json
+.vscode/
 .vscode-server/
 .vscode-server-insiders/
 .vscode-remote/
