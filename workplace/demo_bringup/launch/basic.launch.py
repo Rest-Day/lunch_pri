@@ -10,12 +10,12 @@ import os
 
 def generate_launch_description():
 
-    dec_topic=DeclareLaunchArgument(
+    dec_topic=DeclareLaunchArgument(#设置topic的映射对象
         "topic" ,
         default_value="chatter",
         description="talker/listener topic_name"
     )
-    dec_node_tk=DeclareLaunchArgument(
+    dec_node_tk=DeclareLaunchArgument(#设置talker节点名的映射对象
         "talker_name",
         default_value="talker",
         description="talker talk_node_name"
@@ -24,8 +24,8 @@ def generate_launch_description():
     tk = Node(
             package = "demo_nodes_cpp",
             executable = "talker",
-            name = LaunchConfiguration("talker_name"),
-            remappings=[("true_message", LaunchConfiguration("topic"))],
+            name = LaunchConfiguration("talker_name"),#映射节点名
+            remappings=[("true_message", LaunchConfiguration("topic"))],#映射话题名
             output = "both"
         )
     
@@ -33,7 +33,7 @@ def generate_launch_description():
             package = "demo_nodes_cpp",
             executable = "listener",
             name = "ls",
-            remappings=[("true_message", LaunchConfiguration("topic"))],
+            remappings=[("true_message", LaunchConfiguration("topic"))],#话题名
             output = "both"
         )
 
@@ -41,7 +41,7 @@ def generate_launch_description():
             package="demo_monitor",
             executable="monitor",
             name="monitor",
-            parameters=[{"topic_name": LaunchConfiguration("topic")}],
+            parameters=[{"topic_name": LaunchConfiguration("topic")}],#话题名
             output="both"
         )
 

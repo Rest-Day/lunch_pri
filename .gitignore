@@ -50,4 +50,56 @@ Thumbs.db
 
 # ───────── 日志 / 临时 ─────────
 *.log
+#——————————由D指导提供ignore文件————————————————
+
+
+
+# ───────── colcon 构建产物 ─────────
+build/
+install/
+log/
+.colcon/
+*.egg-info/
+*.deb
+
+# ───────── CMake / 编译中间文件 ─────────
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+compile_commands.json
+.ninja_deps
+.ninja_log
+build.ninja
+rules.ninja
+
+# ───────── Python（将来加 ament_python 包时用） ─────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# ───────── 编辑器 / VS Code Remote-WSL ─────────
+.vscode/
+.vscode-server/
+.vscode-server-insiders/
+.vscode-remote/
+.history/
+*.swp
+*.swo
+*~
+.idea/
+.DS_Store
+Thumbs.db
+
+# ───────── 日志 / 临时 ─────────
+*.log
 *.tmp
