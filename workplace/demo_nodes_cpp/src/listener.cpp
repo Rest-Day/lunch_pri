@@ -17,7 +17,7 @@ class listenSubscriber : public rclcpp::Node//订阅话题的节点
     rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;
 };
 
-int mian(int argc, char ** argv)
+int main(int argc, char ** argv)
 {
     rclcpp::init(argc, argv);
     rclcpp::spin(std::make_shared<listenSubscriber>());

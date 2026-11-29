@@ -3,7 +3,7 @@
 <package format="3">
   <name>demo_nodes_cpp</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>talker/listener demo nodes on the true_message topic</description>
   <maintainer email="2123708405@qq.com">zhoushan</maintainer>
   <license>TODO: License declaration</license>
 

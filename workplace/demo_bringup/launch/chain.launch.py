@@ -92,20 +92,19 @@ def generate_launch_description():
                                  )
                              )]
                          )
-                         ]
+                         ],
+                         condition=IfCondition(use_logger)
             )
-             ],
-            condition=IfCondition(use_logger)
+             ]
         )
     )
 
     event_logf = RegisterEventHandler(
         event_handler=OnProcessExit(
             target_action=ls,
-            on_exit=[LogInfo(msg="logger false!"),
-                     EmitEvent(event=Shutdown())
-                    ],
-            condition=UnlessCondition(use_logger)
+            on_exit=[LogInfo(msg="logger false!", condition=UnlessCondition(use_logger)),
+                     EmitEvent(event=Shutdown(), condition=UnlessCondition(use_logger))
+                    ]
         )
     )
 

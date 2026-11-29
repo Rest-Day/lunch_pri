@@ -2,7 +2,6 @@
 #include "std_msgs/msg/string.hpp"
 
 #include <fstream>
-#include <chrono> 
 
 using namespace std::chrono_literals;
 
@@ -14,13 +13,8 @@ class messageMonitor : public rclcpp::Node
         file_.open(log_path, std::ios::app);
         topic_name_ = this->declare_parameter<std::string>("topic_name", "true_message");
         moni_sub_ = this->create_subscription<std_msgs::msg::String>(topic_name_, 10, std::bind(&messageMonitor::monitoring, this, std::placeholders::_1));
-        clock_ = this->create_wall_timer(15000ms, std::bind(&messageMonitor::stop, this));
     }
     private:
-    void stop()
-    {
-        rclcpp::shutdown();
-    }
     void monitoring(const std_msgs::msg::String::SharedPtr msg)
     {
         if(!file_.is_open())
@@ -37,7 +31,6 @@ class messageMonitor : public rclcpp::Node
     const std::string log_path = "logs/monitor_log.txt";
     std::ofstream file_;
     std::string topic_name_;
-    rclcpp::TimerBase::SharedPtr clock_;
 };
 
 int main(int argc, char ** argv)
